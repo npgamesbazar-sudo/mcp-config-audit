@@ -1,1 +1,49 @@
-{"author":"Bishal","bin":{"mcp-config-audit":"bin/mcp-config-audit.js"},"bugs":{"url":"https://github.com/npgamesbazar-sudo/mcp-config-audit/issues"},"description":"Audit Model Context Protocol (MCP) client configuration files for security risks before you run them.","engines":{"node":">=18"},"files":["bin","lib","examples"],"homepage":"https://npgamesbazar-sudo.github.io/mcp-config-audit/","keywords":["mcp","model-context-protocol","security","audit","claude-desktop","cursor","ai-agents","config"],"license":"MIT","main":"lib/audit.js","name":"mcp-config-audit","repository":{"type":"git","url":"git+https://github.com/npgamesbazar-sudo/mcp-config-audit.git"},"scripts":{"test":"node --test test/audit.test.js"},"version":"0.1.0"}
+{
+  "author": "Bishal",
+  "bin": {
+    "mcp-config-audit": "bin/mcp-config-audit.js"
+  },
+  "bugs": {
+    "url": "https://github.com/npgamesbazar-sudo/mcp-config-audit/issues"
+  },
+  "description": "MCP security audit and config scanner for Claude Desktop, Cursor, and VS Code. Checks MCP server configs for shell execution, hardcoded secrets (redacted), broad filesystem access, unpinned packages, privileged Docker, prompt injection text, and more.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "homepage": "https://npgamesbazar-sudo.github.io/mcp-config-audit/",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-security",
+    "mcp-config",
+    "config-scanner",
+    "security-audit",
+    "claude-desktop",
+    "cursor",
+    "vscode",
+    "ai-agents",
+    "sarif",
+    "secret-scanning",
+    "prompt-injection"
+  ],
+  "license": "MIT",
+  "main": "lib/audit.js",
+  "name": "mcp-config-audit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/npgamesbazar-sudo/mcp-config-audit.git"
+  },
+  "scripts": {
+    "test": "node --test test/audit.test.js",
+    "sync-demo": "node scripts/sync-demo.js"
+  },
+  "version": "0.2.0"
+}
