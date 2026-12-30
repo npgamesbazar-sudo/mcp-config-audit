@@ -6,9 +6,11 @@ labels: enhancement
 
 ## Problem
 
-<!-- What risky config shape is not caught today? -->
+<!-- What risky config shape is not caught today? Who would this help: someone copying a config, a team gating CI, a reviewer? -->
 
 ## Example config
+
+<!-- Smallest example. Remove real secrets first. -->
 
 ```json
 
@@ -16,4 +18,4 @@ labels: enhancement
 
 ## Suggested rule
 
-<!-- Rule id, severity, and what the fix suggestion should say. -->
+<!-- Rule id, severity, what the finding should say, and the fix suggestion. Note any false positives to avoid. -->

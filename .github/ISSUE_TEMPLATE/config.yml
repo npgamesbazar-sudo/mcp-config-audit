@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security concern about this tool
+    url: https://github.com/npgamesbazar-sudo/mcp-config-audit/issues/new
+    about: Open an issue without pasting real secrets. Reports from the tool are redacted.

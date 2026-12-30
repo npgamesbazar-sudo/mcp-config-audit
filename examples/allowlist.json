@@ -1,0 +1,8 @@
+[
+  {
+    "rule": "insecure-transport",
+    "server": "remote-tools",
+    "expires": "2027-01-31",
+    "reason": "Example only. Replace with your reviewed exception and a near expiry date."
+  }
+]
