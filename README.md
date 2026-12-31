@@ -19,6 +19,8 @@ or a CI log.
 Try it in the browser, nothing is uploaded:
 https://npgamesbazar-sudo.github.io/mcp-config-audit/
 
+![Browser demo auditing the risky example config: 5 critical, 4 high and 3 medium findings, each with a fix](docs/demo.png)
+
 ## Quick start
 
 One line, no install:
@@ -90,6 +92,40 @@ their own finding so exceptions get reviewed instead of forgotten.
 `server`, `fingerprint`, and `location` are optional filters. Prefer the
 fingerprint from the report so the exception covers one finding, not a whole
 rule. See [examples/allowlist.json](examples/allowlist.json).
+
+### Use in GitHub Actions
+
+Copy this workflow to audit a shared team config on every push and pull
+request, and upload the findings to GitHub code scanning as SARIF. Change
+`.cursor/mcp.json` to your config path (`.vscode/mcp.json` works too). The
+audit step fails the job when it finds anything at or above `--fail-on`
+(default `high`); the upload step still runs so the findings land in the
+Security tab. Uploading SARIF needs the `security-events: write`
+permission, and code scanning must be available for the repository (public
+repositories, or private ones with GitHub Advanced Security).
+
+```yaml
+name: MCP config audit
+on: [push, pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Audit MCP config
+        run: npx --yes github:npgamesbazar-sudo/mcp-config-audit .cursor/mcp.json --format sarif > results.sarif
+      - name: Upload SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
+```
 
 ## Example
 
